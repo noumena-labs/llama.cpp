@@ -1490,7 +1490,9 @@ static void llama_sampler_top_k_backend_apply(
 
     struct ggml_tensor * logits = ggml_reshape_1d(ctx, data->logits, ggml_nelements(data->logits));
 
-    struct ggml_tensor * top_k = ggml_top_k(ctx, logits, sctx->k);
+    const int k = (int) std::min<int64_t>(sctx->k, logits->ne[0]);
+
+    struct ggml_tensor * top_k = ggml_top_k(ctx, logits, k);
     ggml_set_name(top_k, "top_k");
 
     if (data->candidates) {
