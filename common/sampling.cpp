@@ -312,7 +312,7 @@ struct common_sampler * common_sampler_init(
                 llama_sampler_accept(grmr, token);
                 LOG_DBG("%s: grammar accepted prefill token (%d)\n", __func__, token);
             }
-        } catch (std::exception &e) {
+        } catch (const std::exception &) {
             LOG_ERR("%s: error initializing grammar sampler for grammar:\n%s\n\nGeneration prompt:\n'%s'\n", __func__,
                 common_grammar_value(params.grammar).c_str(), params.generation_prompt.c_str());
             throw;
